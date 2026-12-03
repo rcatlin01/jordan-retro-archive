@@ -108,6 +108,9 @@ function openDetail(r) {
         <dt>Released</dt><dd>${dateLabel(r)}</dd>
         <dt>Model</dt><dd>Air Jordan ${r.model}</dd>
         <dt>Style code</dt><dd class="code">${esc(r.styleCode ?? "—")}</dd>
+        ${r.colorway ? `<dt>Colorway</dt><dd>${esc(r.colorway)}</dd>` : ""}
+        ${r.notes ? `<dt>Notes</dt><dd>${esc(r.notes)}</dd>` : ""}
+        <dt>Source</dt><dd>${r.source ? `<a href="${esc(r.source)}" target="_blank" rel="noopener">House of Heat guide</a>` : "Unverified (seed data)"}</dd>
         ${others.length ? `<dt>Other releases</dt><dd>${others.map(dateLabel).join(", ")}</dd>` : ""}
       </dl>
     </div>`;

@@ -56,15 +56,21 @@ All releases live in [`data/releases.json`](data/releases.json):
 | `month`     | 1–12, or `null` if unknown                          |
 | `styleCode` | Nike style code, or `null` if not yet confirmed     |
 | `colors`    | 2–4 hex colors used for the card swatch             |
+| `colorway`  | Manufacturer colorway text (optional)               |
+| `notes`     | Qualifiers such as `W` or `OVO` (optional)          |
+| `source`    | URL the entry was taken from; absent = unverified   |
 
-> **Status:** the current file is a seed set of well-known retros (mostly 2015 onward), written to exercise the UI.
-> Dates and style codes should be checked against a reliable source before they're treated as authoritative.
-> Filling in the full catalogue is the next step.
+> **Status:** AJ3, AJ4, AJ5 and AJ6 (1988 to early 2026, 542 retail releases including GS, Low and women's) are
+> generated from [House of Heat's complete guides](https://houseofheat.co/jordan/complete-guide-every-air-jordan-3-colorway)
+> by [`scripts/build_from_houseofheat.py`](scripts/build_from_houseofheat.py) and carry a `source`.
+> The remaining 20 entries (AJ1, 5, 11–14 seed set) are unverified; the detail view marks them as such.
+> House of Heat only publishes complete guides for AJ3–6, so other models need another source.
+> Swatch colors are approximated from the colorway text, not sampled from product photos.
 
 ## Roadmap
 
-- [ ] Complete the dataset (every model, every retro, 1994 to present)
-- [ ] Verify dates and style codes; add a source per entry
+- [ ] Complete the dataset: AJ3–6 done; AJ1, 2, 7–23 still need a source
+- [ ] Cross-check dates and style codes against a second source; source the remaining 20 seed entries
 - [ ] Product images
 - [ ] Retail price, and low/mid/high cut
 - [x] Deploy as a static site (Cloudflare, retros.catlin.io)

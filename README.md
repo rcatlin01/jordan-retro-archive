@@ -12,6 +12,16 @@ npx serve .          # or: python3 -m http.server 8000
 
 Then open the printed URL. (Opening `index.html` directly from disk won't work, because the browser blocks `fetch` on `file://`.)
 
+## Deploy
+
+The site is served by a Cloudflare Worker (static assets only) at **https://retros.catlin.io**.
+
+Every push to `main` deploys automatically through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), using the settings in [`wrangler.jsonc`](wrangler.jsonc). Files listed in [`.assetsignore`](.assetsignore) are not served.
+
+The workflow needs one repository secret, `CLOUDFLARE_API_TOKEN`: a Cloudflare API token made from the **Edit Cloudflare Workers** template, with zone access to `catlin.io`.
+
+To deploy by hand: `npx wrangler deploy`
+
 ## Features
 
 - Search by nickname, model or style code
@@ -57,7 +67,7 @@ All releases live in [`data/releases.json`](data/releases.json):
 - [ ] Verify dates and style codes; add a source per entry
 - [ ] Product images
 - [ ] Retail price, and low/mid/high cut
-- [ ] Deploy as a static site (GitHub Pages or Cloudflare Pages)
+- [x] Deploy as a static site (Cloudflare, retros.catlin.io)
 
 ---
 

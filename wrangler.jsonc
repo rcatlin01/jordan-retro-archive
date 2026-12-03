@@ -1,0 +1,13 @@
+// Cloudflare Workers config: serves this folder as a static site at retros.catlin.io.
+{
+  "name": "jordan-retro-archive",
+  "account_id": "85d6bb39b51f87f199833049bbfc79b4",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "retros.catlin.io", "custom_domain": true }
+  ],
+  "workers_dev": false
+}

@@ -1,0 +1,9 @@
+# Files in the repo that should not be served by Cloudflare
+.git
+.github
+.gitignore
+.assetsignore
+.nojekyll
+wrangler.jsonc
+README.md
+node_modules

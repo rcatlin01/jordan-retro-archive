@@ -1,0 +1,46 @@
+[
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Chicago", "year": 2015, "month": 5, "styleCode": "555088-101", "colors": ["#ffffff", "#c8102e", "#111111"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Shattered Backboard", "year": 2015, "month": 6, "styleCode": "555088-005", "colors": ["#f26b1d", "#111111", "#ffffff"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Banned", "year": 2016, "month": 9, "styleCode": "555088-001", "colors": ["#111111", "#c8102e", "#ffffff"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Black Toe", "year": 2016, "month": 1, "styleCode": "555088-125", "colors": ["#ffffff", "#111111", "#c8102e"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Royal", "year": 2017, "month": 4, "styleCode": "555088-007", "colors": ["#111111", "#1d4ed8", "#ffffff"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Shadow", "year": 2018, "month": 4, "styleCode": "555088-013", "colors": ["#111111", "#8a8d91", "#ffffff"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Bred Toe", "year": 2018, "month": 2, "styleCode": "555088-610", "colors": ["#c8102e", "#111111", "#ffffff"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Dark Mocha", "year": 2020, "month": 10, "styleCode": "555088-105", "colors": ["#ffffff", "#4a2c1d", "#111111"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "University Blue", "year": 2021, "month": 3, "styleCode": "555088-134", "colors": ["#ffffff", "#7bafd4", "#111111"] },
+  { "model": 1, "name": "Air Jordan 1 Retro High OG", "nickname": "Chicago Lost & Found", "year": 2022, "month": 11, "styleCode": "DZ5485-612", "colors": ["#f3ead8", "#b8102a", "#111111"] },
+
+  { "model": 3, "name": "Air Jordan 3 Retro", "nickname": "True Blue", "year": 2016, "month": 7, "styleCode": null, "colors": ["#ffffff", "#2f6db5", "#9a9a9a"] },
+  { "model": 3, "name": "Air Jordan 3 Retro OG", "nickname": "Black Cement", "year": 2018, "month": 2, "styleCode": "854262-001", "colors": ["#111111", "#9a9a9a", "#c8102e"] },
+  { "model": 3, "name": "Air Jordan 3 Retro", "nickname": "Black Cat", "year": 2020, "month": 1, "styleCode": null, "colors": ["#111111", "#2b2b2b", "#3a3a3a"] },
+  { "model": 3, "name": "Air Jordan 3 Retro", "nickname": "UNC", "year": 2020, "month": 3, "styleCode": null, "colors": ["#ffffff", "#7bafd4", "#9a9a9a"] },
+  { "model": 3, "name": "Air Jordan 3 Retro", "nickname": "Fire Red", "year": 2022, "month": 9, "styleCode": null, "colors": ["#ffffff", "#d22630", "#9a9a9a"] },
+  { "model": 3, "name": "Air Jordan 3 Retro", "nickname": "Cardinal Red", "year": 2022, "month": 2, "styleCode": null, "colors": ["#ffffff", "#9e1b32", "#c2b59b"] },
+
+  { "model": 4, "name": "Air Jordan 4 Retro", "nickname": "White Cement", "year": 2016, "month": 2, "styleCode": "840606-192", "colors": ["#ffffff", "#9a9a9a", "#c8102e"] },
+  { "model": 4, "name": "Air Jordan 4 Retro", "nickname": "Bred", "year": 2019, "month": 5, "styleCode": "308497-060", "colors": ["#111111", "#9a9a9a", "#c8102e"] },
+  { "model": 4, "name": "Air Jordan 4 Retro", "nickname": "Black Cat", "year": 2020, "month": 1, "styleCode": "CU1110-010", "colors": ["#111111", "#2b2b2b", "#3a3a3a"] },
+  { "model": 4, "name": "Air Jordan 4 Retro", "nickname": "Fire Red", "year": 2020, "month": 11, "styleCode": "DC7770-160", "colors": ["#ffffff", "#d22630", "#111111"] },
+  { "model": 4, "name": "Air Jordan 4 Retro", "nickname": "Lightning", "year": 2021, "month": 8, "styleCode": null, "colors": ["#f2d300", "#111111", "#9a9a9a"] },
+  { "model": 4, "name": "Air Jordan 4 Retro", "nickname": "Bred Reimagined", "year": 2024, "month": 2, "styleCode": "FV5029-006", "colors": ["#111111", "#9a9a9a", "#c8102e"] },
+  { "model": 4, "name": "Air Jordan 4 Retro", "nickname": "Military Blue", "year": 2024, "month": 5, "styleCode": "FV5029-141", "colors": ["#ffffff", "#1c5d99", "#9a9a9a"] },
+
+  { "model": 5, "name": "Air Jordan 5 Retro", "nickname": "Fire Red", "year": 2020, "month": 5, "styleCode": null, "colors": ["#ffffff", "#d22630", "#111111"] },
+
+  { "model": 6, "name": "Air Jordan 6 Retro", "nickname": "Infrared", "year": 2019, "month": 2, "styleCode": "384664-060", "colors": ["#111111", "#ff3b3f", "#3a3a3a"] },
+  { "model": 6, "name": "Air Jordan 6 Retro", "nickname": "Carmine", "year": 2021, "month": 2, "styleCode": "CT8529-106", "colors": ["#ffffff", "#a6192e", "#111111"] },
+
+  { "model": 11, "name": "Air Jordan 11 Retro", "nickname": "72-10", "year": 2015, "month": 12, "styleCode": null, "colors": ["#111111", "#c8102e", "#ffffff"] },
+  { "model": 11, "name": "Air Jordan 11 Retro", "nickname": "Space Jam", "year": 2016, "month": 12, "styleCode": "378037-003", "colors": ["#111111", "#2a2a72", "#ffffff"] },
+  { "model": 11, "name": "Air Jordan 11 Retro", "nickname": "Concord", "year": 2018, "month": 12, "styleCode": "378037-100", "colors": ["#ffffff", "#111111", "#4b2e83"] },
+  { "model": 11, "name": "Air Jordan 11 Retro", "nickname": "Bred", "year": 2019, "month": 12, "styleCode": "378037-061", "colors": ["#111111", "#c8102e", "#ffffff"] },
+  { "model": 11, "name": "Air Jordan 11 Retro", "nickname": "Cool Grey", "year": 2021, "month": 12, "styleCode": "CT8012-005", "colors": ["#9ea2a2", "#ffffff", "#4b2e83"] },
+  { "model": 11, "name": "Air Jordan 11 Retro", "nickname": "Cherry", "year": 2022, "month": 12, "styleCode": null, "colors": ["#ffffff", "#b5121b", "#111111"] },
+
+  { "model": 12, "name": "Air Jordan 12 Retro", "nickname": "Flu Game", "year": 2016, "month": 5, "styleCode": null, "colors": ["#111111", "#c8102e", "#ffffff"] },
+
+  { "model": 13, "name": "Air Jordan 13 Retro", "nickname": "Bred", "year": 2017, "month": 10, "styleCode": null, "colors": ["#111111", "#c8102e", "#ffffff"] },
+  { "model": 13, "name": "Air Jordan 13 Retro", "nickname": "He Got Game", "year": 2018, "month": 6, "styleCode": null, "colors": ["#ffffff", "#111111", "#c8102e"] },
+
+  { "model": 14, "name": "Air Jordan 14 Retro", "nickname": "Last Shot", "year": 2018, "month": 6, "styleCode": null, "colors": ["#111111", "#c8102e", "#f2c300"] }
+]

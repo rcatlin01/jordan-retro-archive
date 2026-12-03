@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retro Archive — Air Jordan retro releases</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Retro Archive</h1>
+      <p class="sub">Every Air Jordan retro, in one place.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Filters">
+      <input id="q" type="search" placeholder="Search nickname, style code…" aria-label="Search" />
+      <select id="model" aria-label="Model"><option value="">All models</option></select>
+      <select id="year" aria-label="Year"><option value="">All years</option></select>
+      <select id="sort" aria-label="Sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="model">By model</option>
+      </select>
+    </section>
+
+    <nav id="chips" class="chips" aria-label="Quick model filter"></nav>
+
+    <p id="count" class="count" aria-live="polite"></p>
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <dialog id="detail">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <footer class="wrap foot">
+    Fan-made archive. Not affiliated with Nike, Inc. or Jordan Brand.
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

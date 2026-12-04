@@ -8,37 +8,34 @@
 </head>
 <body>
   <header class="top">
-    <div class="wrap">
-      <h1>Retro Archive</h1>
-      <p class="sub">Every Air Jordan retro, in one place.</p>
-    </div>
+    <a class="brand" href="./">Retro Archive</a>
+    <input id="q" type="search" placeholder="Search nickname, colorway or style code" aria-label="Search" autocomplete="off" autofocus />
+    <select id="year" aria-label="Year"><option value="">All years</option></select>
   </header>
 
-  <main class="wrap">
-    <section class="controls" aria-label="Filters">
-      <input id="q" type="search" placeholder="Search nickname, style code…" aria-label="Search" />
-      <select id="model" aria-label="Model"><option value="">All models</option></select>
-      <select id="year" aria-label="Year"><option value="">All years</option></select>
-      <select id="sort" aria-label="Sort">
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
-        <option value="model">By model</option>
-      </select>
-    </section>
+  <div class="layout">
+    <nav id="models" class="models" aria-label="Model"></nav>
+    <main>
+      <p id="count" class="count" aria-live="polite"></p>
+      <table>
+        <thead>
+          <tr>
+            <th><button data-sort="date">Date</button></th>
+            <th><button data-sort="model">Model</button></th>
+            <th><button data-sort="name">Name</button></th>
+            <th><button data-sort="code">Style code</button></th>
+            <th class="sw-col"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </main>
+  </div>
 
-    <nav id="chips" class="chips" aria-label="Quick model filter"></nav>
-
-    <p id="count" class="count" aria-live="polite"></p>
-    <section id="grid" class="grid"></section>
-  </main>
-
-  <dialog id="detail">
-    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-    <div id="detail-body"></div>
-  </dialog>
-
-  <footer class="wrap foot">
+  <footer class="foot">
     Fan-made archive. Not affiliated with Nike, Inc. or Jordan Brand.
+    Data from <a href="https://houseofheat.co/jordan">House of Heat</a> and
+    <a href="https://www.complex.com/sneakers/a/sole-collector/air-jordan-11-the-definitive-guide-to-colorways">Sole Collector</a>.
   </footer>
 
   <script src="app.js" type="module"></script>

@@ -1,123 +1,121 @@
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-const $ = (sel) => document.querySelector(sel);
-const els = {
-  q: $("#q"), model: $("#model"), year: $("#year"), sort: $("#sort"),
-  chips: $("#chips"), grid: $("#grid"), count: $("#count"),
-  dialog: $("#detail"), detailBody: $("#detail-body"),
-};
+const $ = (s) => document.querySelector(s);
+const els = { q: $("#q"), year: $("#year"), models: $("#models"), rows: $("#rows"), count: $("#count") };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dateLabel = (r) => (r.month ? `${MONTHS[r.month - 1]} ${r.year}` : String(r.year));
-const swatch = (r) =>
-  `<div class="swatch">${r.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("")}<b class="num">${r.model}</b></div>`;
+const swatch = (r) => `<span class="sw">${r.colors.map((c) => `<i style="background:${esc(c)}"></i>`).join("")}</span>`;
 
 let releases = [];
+const state = { model: "", sort: "date", dir: -1, open: null };
 
 async function init() {
   const res = await fetch("data/releases.json");
-  releases = (await res.json()).map((r, i) => ({ ...r, id: i }));
+  releases = (await res.json()).map((r, i) => ({
+    ...r, id: i, key: r.year * 100 + (r.month ?? 0),
+    hay: [r.name, r.nickname, r.colorway, r.styleCode, `aj${r.model}`].join(" ").toLowerCase(),
+  }));
 
-  const models = [...new Set(releases.map((r) => r.model))].sort((a, b) => a - b);
+  const counts = new Map();
+  for (const r of releases) counts.set(r.model, (counts.get(r.model) ?? 0) + 1);
+  const models = [...counts.keys()].sort((a, b) => a - b);
+  els.models.innerHTML =
+    `<button data-model="">All<span>${releases.length}</span></button>` +
+    models.map((m) => `<button data-model="${m}">Air Jordan ${m}<span>${counts.get(m)}</span></button>`).join("");
   const years = [...new Set(releases.map((r) => r.year))].sort((a, b) => b - a);
-  els.model.insertAdjacentHTML("beforeend", models.map((m) => `<option value="${m}">AJ${m}</option>`).join(""));
   els.year.insertAdjacentHTML("beforeend", years.map((y) => `<option>${y}</option>`).join(""));
-  els.chips.innerHTML = ["", ...models]
-    .map((m) => `<button class="chip" data-model="${m}" aria-pressed="${m === ""}">${m === "" ? "All" : "AJ" + m}</button>`)
-    .join("");
 
-  // Restore state from URL so filtered views are shareable.
   const p = new URLSearchParams(location.search);
   els.q.value = p.get("q") ?? "";
-  els.model.value = p.get("model") ?? "";
   els.year.value = p.get("year") ?? "";
-  els.sort.value = p.get("sort") ?? "newest";
+  state.model = p.get("model") ?? "";
+  if (p.get("sort")) state.sort = p.get("sort");
+  if (p.get("dir")) state.dir = p.get("dir") === "asc" ? 1 : -1;
 
-  for (const el of [els.q, els.model, els.year, els.sort]) el.addEventListener("input", render);
-  els.chips.addEventListener("click", (e) => {
-    const chip = e.target.closest(".chip");
-    if (!chip) return;
-    els.model.value = chip.dataset.model;
+  els.q.addEventListener("input", render);
+  els.year.addEventListener("input", render);
+  els.models.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { state.model = b.dataset.model; render(); }
+  });
+  document.querySelector("thead").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    state.dir = state.sort === b.dataset.sort ? -state.dir : b.dataset.sort === "date" ? -1 : 1;
+    state.sort = b.dataset.sort;
     render();
   });
-  els.grid.addEventListener("click", (e) => {
-    const card = e.target.closest(".card");
-    if (card) openDetail(releases[card.dataset.id]);
+  els.rows.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr.item");
+    if (!tr) return;
+    state.open = state.open === +tr.dataset.id ? null : +tr.dataset.id;
+    render();
   });
-
   render();
 }
 
+const sorters = {
+  date: (a, b) => a.key - b.key,
+  model: (a, b) => a.model - b.model || a.key - b.key,
+  name: (a, b) => a.nickname.localeCompare(b.nickname) || a.key - b.key,
+  code: (a, b) => (a.styleCode ?? "~").localeCompare(b.styleCode ?? "~"),
+};
+
 function filtered() {
-  const q = els.q.value.trim().toLowerCase();
-  const model = els.model.value;
+  const terms = els.q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const year = els.year.value;
   const list = releases.filter(
-    (r) =>
-      (!model || String(r.model) === model) &&
-      (!year || String(r.year) === year) &&
-      (!q || [r.name, r.nickname, r.styleCode, `aj${r.model}`].join(" ").toLowerCase().includes(q))
+    (r) => (!state.model || String(r.model) === state.model) && (!year || String(r.year) === year) && terms.every((t) => r.hay.includes(t))
   );
-  const key = (r) => r.year * 100 + (r.month ?? 0);
-  const sorters = {
-    newest: (a, b) => key(b) - key(a),
-    oldest: (a, b) => key(a) - key(b),
-    model: (a, b) => a.model - b.model || key(a) - key(b),
-  };
-  return list.sort(sorters[els.sort.value] ?? sorters.newest);
+  const f = sorters[state.sort] ?? sorters.date;
+  return list.sort((a, b) => f(a, b) * state.dir);
+}
+
+function detail(r) {
+  const others = releases.filter((x) => x.model === r.model && x.styleCode === r.styleCode && x.id !== r.id && r.styleCode);
+  const src = r.source ? `<a href="${esc(r.source)}" target="_blank" rel="noopener">${new URL(r.source).hostname.replace("www.", "")}</a>` : "Unverified (seed data)";
+  return `<tr class="detail"><td colspan="5"><dl>
+    <dt>Name</dt><dd>${esc(r.name)}${r.notes ? ` (${esc(r.notes)})` : ""}</dd>
+    ${r.colorway ? `<dt>Colorway</dt><dd>${esc(r.colorway)}</dd>` : ""}
+    <dt>Released</dt><dd>${dateLabel(r)}</dd>
+    <dt>Style code</dt><dd class="code">${esc(r.styleCode ?? "—")}</dd>
+    ${others.length ? `<dt>Also released</dt><dd>${others.map(dateLabel).join(", ")}</dd>` : ""}
+    <dt>Source</dt><dd>${src}</dd>
+  </dl></td></tr>`;
 }
 
 function render() {
   const list = filtered();
 
-  for (const chip of els.chips.children) chip.setAttribute("aria-pressed", chip.dataset.model === els.model.value);
+  for (const b of els.models.children) b.setAttribute("aria-pressed", b.dataset.model === state.model);
+  for (const b of document.querySelectorAll("thead button")) {
+    if (b.dataset.sort === state.sort) b.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+    else b.removeAttribute("aria-sort");
+  }
   els.count.textContent = `${list.length} release${list.length === 1 ? "" : "s"}`;
 
-  els.grid.innerHTML = list.length
+  els.rows.innerHTML = list.length
     ? list
         .map(
-          (r) => `
-      <button class="card" data-id="${r.id}" aria-label="${esc(r.name)} ${esc(r.nickname)}">
-        ${swatch(r)}
-        <div class="meta">
-          <div class="nick">${esc(r.nickname)}</div>
-          <div class="line">${esc(r.name)}</div>
-          <div class="row"><span>${dateLabel(r)}</span><span class="code">${esc(r.styleCode ?? "")}</span></div>
-        </div>
-      </button>`
+          (r) =>
+            `<tr class="item${r.id === state.open ? " open" : ""}" data-id="${r.id}">
+              <td>${dateLabel(r)}</td><td>AJ${r.model}</td>
+              <td>${esc(r.nickname)}${r.notes ? ` <span class="muted">${esc(r.notes)}</span>` : ""}</td>
+              <td class="code">${esc(r.styleCode ?? "")}</td><td>${swatch(r)}</td></tr>` + (r.id === state.open ? detail(r) : "")
         )
         .join("")
-    : `<p class="empty">No releases match those filters.</p>`;
+    : `<tr><td colspan="5" class="empty">No releases match.</td></tr>`;
 
   const p = new URLSearchParams();
   if (els.q.value) p.set("q", els.q.value);
-  if (els.model.value) p.set("model", els.model.value);
+  if (state.model) p.set("model", state.model);
   if (els.year.value) p.set("year", els.year.value);
-  if (els.sort.value !== "newest") p.set("sort", els.sort.value);
+  if (state.sort !== "date") p.set("sort", state.sort);
+  if (state.sort !== "date" ? state.dir < 0 : state.dir > 0) p.set("dir", state.dir > 0 ? "asc" : "desc");
   history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
 }
 
-function openDetail(r) {
-  const others = releases.filter((x) => x.model === r.model && x.nickname === r.nickname && x.id !== r.id);
-  els.detailBody.innerHTML = `
-    ${swatch(r)}
-    <div class="body">
-      <h2>${esc(r.nickname)}</h2>
-      <div class="line">${esc(r.name)}</div>
-      <dl>
-        <dt>Released</dt><dd>${dateLabel(r)}</dd>
-        <dt>Model</dt><dd>Air Jordan ${r.model}</dd>
-        <dt>Style code</dt><dd class="code">${esc(r.styleCode ?? "—")}</dd>
-        ${r.colorway ? `<dt>Colorway</dt><dd>${esc(r.colorway)}</dd>` : ""}
-        ${r.notes ? `<dt>Notes</dt><dd>${esc(r.notes)}</dd>` : ""}
-        <dt>Source</dt><dd>${r.source ? `<a href="${esc(r.source)}" target="_blank" rel="noopener">House of Heat guide</a>` : "Unverified (seed data)"}</dd>
-        ${others.length ? `<dt>Other releases</dt><dd>${others.map(dateLabel).join(", ")}</dd>` : ""}
-      </dl>
-    </div>`;
-  els.dialog.showModal();
-}
-
 init().catch((err) => {
-  els.grid.innerHTML = `<p class="empty">Couldn't load release data. Serve this folder over HTTP (see README).</p>`;
+  els.rows.innerHTML = `<tr><td colspan="5" class="empty">Couldn't load release data. Serve this folder over HTTP (see README).</td></tr>`;
   console.error(err);
 });

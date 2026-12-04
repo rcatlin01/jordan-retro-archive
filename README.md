@@ -24,10 +24,10 @@ To deploy by hand: `npx wrangler deploy`
 
 ## Features
 
-- Search by nickname, model or style code
-- Filter by model and year, with quick model chips
-- Sort newest, oldest or by model
-- Detail view for each release, listing other releases of the same colorway
+- Search by nickname, colorway or style code (every word must match)
+- Filter by model (side list) and year
+- Sort by clicking any column header
+- Click a row to expand its details and source
 - Filter state kept in the URL, so filtered views can be shared
 - Light and dark mode, following the system setting
 
@@ -60,16 +60,24 @@ All releases live in [`data/releases.json`](data/releases.json):
 | `notes`     | Qualifiers such as `W` or `OVO` (optional)          |
 | `source`    | URL the entry was taken from; absent = unverified   |
 
-> **Status:** AJ3, AJ4, AJ5 and AJ6 (1988 to early 2026, 542 retail releases including GS, Low and women's) are
-> generated from [House of Heat's complete guides](https://houseofheat.co/jordan/complete-guide-every-air-jordan-3-colorway)
-> by [`scripts/build_from_houseofheat.py`](scripts/build_from_houseofheat.py) and carry a `source`.
-> The remaining 20 entries (AJ1, 5, 11–14 seed set) are unverified; the detail view marks them as such.
-> House of Heat only publishes complete guides for AJ3–6, so other models need another source.
-> Swatch colors are approximated from the colorway text, not sampled from product photos.
+> **Status:** 904 releases, each with a `source` unless marked unverified.
+>
+> | Models | Source | Coverage |
+> |---|---|---|
+> | AJ3, 4, 5, 6 | [House of Heat guides](https://houseofheat.co/jordan/complete-guide-every-air-jordan-3-colorway) | 1988 to early 2026 |
+> | AJ11 | [Sole Collector guide](https://www.complex.com/sneakers/a/sole-collector/air-jordan-11-the-definitive-guide-to-colorways) | 1995 to Dec 2025 |
+> | AJ1, 2, 7, 8, 12, 13, 14 | Sole Collector guides | 1985 to about 2016 only; guides are out of date |
+> | AJ9, 10, 15–23 | none found | missing |
+>
+> Seed entries the guides don't cover (AJ1 2016–2022, AJ13, AJ14) are kept and shown as unverified.
+> Many AJ1 entries use the colorway text as the name, because the guide gives no nickname; `data/nicknames.json` fills in the ones we know by style code.
+> Swatch colors are approximated from the colorway text, not sampled from photos.
+>
+> Rebuild with `python3 scripts/build_from_houseofheat.py` then `python3 scripts/build_from_complex.py`, in that order.
 
 ## Roadmap
 
-- [ ] Complete the dataset: AJ3–6 done; AJ1, 2, 7–23 still need a source
+- [ ] Complete the dataset: AJ3–6 and AJ11 done; 2017 onward for AJ1, 2, 7, 8, 12–14 and all of AJ9, 10, 15–23 still need a source
 - [ ] Cross-check dates and style codes against a second source; source the remaining 20 seed entries
 - [ ] Product images
 - [ ] Retail price, and low/mid/high cut

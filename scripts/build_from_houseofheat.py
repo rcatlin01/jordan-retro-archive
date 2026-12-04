@@ -81,8 +81,8 @@ def convert(n, head, date, code, color, url):
     nick = re.findall(r"[“\"]([^”\"]+)[”\"]", rest)
     nick = nick[0].strip() if nick else ""
     notes = [x for x in re.findall(r"\(([^)]+)\)", rest)]
-    dm = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", date)
-    if dm: year, month = int(dm.group(3)), int(dm.group(1))
+    dm = re.fullmatch(r"(\d{1,2})/\d+/(\d{4})", date)
+    if dm: year, month = int(dm.group(2)), int(dm.group(1))  # tolerate source typos like 12/2502/2023
     else:
         ym = re.search(r"(\d{4})", date)
         if not ym: return None
